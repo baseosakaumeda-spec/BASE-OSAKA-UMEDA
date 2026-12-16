@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TABLE TENNIS SHOP BASE OSAKA UMEDA. 大阪・梅田の卓球専門店。">
+  <title>TABLE TENNIS SHOP BASE OSAKA UMEDA</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #66717d;
+      --accent: #e34b35;
+      --line: #e7ebef;
+      --surface: #f5f7f8;
+      --white: #fff;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP",
+        "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .container { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .header-inner {
+      min-height: 78px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
+    .logo-placeholder {
+      width: 48px; height: 48px; flex: 0 0 48px;
+      border: 1.5px dashed #aab3bc; border-radius: 12px;
+      display: grid; place-items: center; color: var(--muted);
+      font-size: 10px; font-weight: 700; text-align: center; line-height: 1.2;
+    }
+    .brand-name { font-size: 14px; font-weight: 800; letter-spacing: .045em; line-height: 1.3; }
+    .brand-sub { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; letter-spacing: .12em; }
+    .header-links { display: flex; align-items: center; gap: 9px; }
+    .social-link {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 38px; padding: 8px 13px; border: 1px solid var(--line);
+      border-radius: 999px; text-decoration: none; font-size: 12px; font-weight: 700;
+      transition: .2s ease;
+    }
+    .social-link:hover, .button:hover { transform: translateY(-2px); }
+    .social-link.line { background: #06c755; color: white; border-color: #06c755; }
+    .hero { padding: 76px 0 68px; background: linear-gradient(135deg, #f7f8f9 0%, #fff 58%, #fff1ed 100%); }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+    h1 { max-width: 800px; margin: 14px 0 16px; font-size: clamp(32px, 6vw, 62px); line-height: 1.08; letter-spacing: -.035em; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      min-height: 48px; padding: 12px 21px; border-radius: 999px;
+      text-decoration: none; font-size: 13px; font-weight: 800; transition: .2s ease;
+    }
+    .button.primary { color: white; background: var(--accent); }
+    .button.secondary { color: var(--ink); background: white; border: 1px solid var(--line); }
+    section { padding: 58px 0; }
+    .section-heading { margin: 0 0 8px; font-size: 25px; letter-spacing: -.02em; }
+    .section-lead { margin: 0 0 26px; color: var(--muted); font-size: 14px; }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .info-card { padding: 23px; border: 1px solid var(--line); border-radius: var(--radius); }
+    .info-card h3 { margin: 0 0 9px; font-size: 14px; }
+    .info-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .map-wrap {
+      overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .map-wrap iframe { display: block; width: 100%; height: 340px; border: 0; }
+    .map-link { display: inline-block; margin-top: 14px; color: var(--accent); font-size: 13px; font-weight: 800; }
+    .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .contact-link {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 19px 20px; border: 1px solid var(--line); border-radius: 14px;
+      text-decoration: none; font-size: 14px; font-weight: 800; background: white;
+    }
+    .contact-link span:last-child { color: var(--accent); font-size: 18px; }
+    .notice { margin-top: 18px; color: var(--muted); font-size: 12px; }
+    footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; text-align: center; }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 28px, 1080px); }
+      .header-inner { min-height: 68px; gap: 10px; }
+      .logo-placeholder { width: 40px; height: 40px; flex-basis: 40px; }
+      .brand-name { font-size: 10px; }
+      .brand-sub { font-size: 8px; }
+      .header-links { gap: 6px; }
+      .social-link { min-height: 34px; padding: 7px 10px; font-size: 10px; }
+      .hero { padding: 58px 0 52px; }
+      section { padding: 44px 0; }
+      .info-grid, .contact-grid { grid-template-columns: 1fr; }
+      .map-wrap iframe { height: 280px; }
+    }
+    @media (max-width: 390px) {
+      .brand-name { max-width: 155px; }
+      .social-link { padding: 6px 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="トップページ">
+        <!-- ロゴを用意したら、下のロゴ用divを img に置き換えてください。
+             例：<img src="images/logo.png" alt="BASE OSAKA UMEDA" style="width:48px;height:48px;object-fit:contain"> -->
+        <div class="logo-placeholder">LOGO<br>SPACE</div>
+        <div>
+          <div class="brand-name">TABLE TENNIS SHOP<br>BASE OSAKA UMEDA</div>
+          <span class="brand-sub">OSAKA · JAPAN</span>
+        </div>
+      </a>
+      <nav class="header-links" aria-label="SNS">
+        <!-- TODO: InstagramのURLに差し替え -->
+        <a class="social-link" href="#" target="_blank" rel="noopener">Instagram</a>
+        <!-- TODO: 公式LINEのURLに差し替え -->
+        <a class="social-link line" href="#" target="_blank" rel="noopener">公式LINE</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">TABLE TENNIS SPECIALTY SHOP</div>
+        <h1>TABLE TENNIS SHOP<br>BASE OSAKA UMEDA</h1>
+        <p class="hero-copy">
+          大阪・梅田の卓球専門店です。日本語・English・中文でご案内しています。<br>
+          A table tennis specialty shop in Osaka Umeda.<br>
+          位于大阪梅田的乒乓球专门店。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="products.html">商品一覧を見る / Products <span>→</span></a>
+          <a class="button secondary" href="#contact">お問い合わせ / Contact <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop">
+      <div class="container">
+        <h2 class="section-heading">店舗情報 / SHOP INFORMATION</h2>
+        <p class="section-lead">ご来店前の場所・連絡先はこちらからご確認ください。 / Find our store and contact details below.</p>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>住所 / Address</h3>
+            <p>〒530-0012<br>大阪府大阪市北区芝田2丁目2-8<br>幸福相互ビル 3階 308号室</p>
+            <p style="margin-top:10px">Kofuku Sogo Building, 3F, Room 308,<br>2-2-8 Shibata, Kita-ku, Osaka, Japan</p>
+          </div>
+          <div class="info-card">
+            <h3>電話番号 / Phone</h3>
+            <!-- TODO: 電話番号を設定したら表示と href="tel:..." を更新 -->
+            <p>準備中 / Coming soon</p>
+            <h3 style="margin-top:20px">メール / Email</h3>
+            <!-- TODO: メールアドレスを設定 -->
+            <p>準備中 / Coming soon</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="access" style="background:var(--surface)">
+      <div class="container">
+        <h2 class="section-heading">アクセス / ACCESS</h2>
+        <p class="section-lead">大阪・梅田エリア / Osaka Umeda</p>
+        <div class="map-wrap">
+          <iframe
+            title="TABLE TENNIS SHOP BASE OSAKA UMEDA map"
+            src="https://www.google.com/maps?q=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E8%8A%9D%E7%94%B02%E4%B8%81%E7%9B%AE2-8&output=embed"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E8%8A%9D%E7%94%B02%E4%B8%81%E7%9B%AE2-8" target="_blank" rel="noopener">
+          Google Mapsでルートを確認する / Get directions →
+        </a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-heading">お問い合わせ・SNS / CONTACT & SOCIAL</h2>
+        <p class="section-lead">商品や在庫についてのお問い合わせもお気軽にご連絡ください。 / Feel free to contact us about products and stock.</p>
+        <div class="contact-grid">
+          <!-- TODO: 公式LINEのURLに差し替え -->
+          <a class="contact-link" href="#" target="_blank" rel="noopener"><span>公式LINE / LINE</span><span>↗</span></a>
+          <!-- TODO: InstagramのURLに差し替え -->
+          <a class="contact-link" href="#" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a>
+          <!-- TODO: 問い合わせフォームのURLに差し替え -->
+          <a class="contact-link" href="#" target="_blank" rel="noopener"><span>お問い合わせフォーム / Inquiry Form</span><span>↗</span></a>
+          <!-- TODO: 商品一覧ページを作成したら products.html にリンク -->
+          <a class="contact-link" href="products.html"><span>商品一覧 / Products</span><span>→</span></a>
+        </div>
+        <p class="notice">※ 電話番号・メールアドレス・SNS・LINE・お問い合わせフォームのリンクは、正式な情報に差し替えてから公開してください。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © TABLE TENNIS SHOP BASE OSAKA UMEDA
+  </footer>
+</body>
+</html>
